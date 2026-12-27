@@ -2,6 +2,10 @@
 data-view.ipynb
 datasets/weather/climate-daily-previous.csv
 datasets/weather/climate-hourly.csv
-datasets/BC_Boundary_Terrestrial.gdb.zip
-datasets/BC_Boundary_Terrestrial.gpkg.zip
+datasets/zip files
 datasets/loader
+models/
+
+# file is too big to push
+datasets/BC_Boundary_Terrestrial.gpkg
+datasets/output
