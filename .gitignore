@@ -1,0 +1,7 @@
+.vscode
+data-view.ipynb
+datasets/weather/climate-daily-previous.csv
+datasets/weather/climate-hourly.csv
+datasets/BC_Boundary_Terrestrial.gdb.zip
+datasets/BC_Boundary_Terrestrial.gpkg.zip
+datasets/loader
