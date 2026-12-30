@@ -29,31 +29,20 @@ stations = (
     .reset_index(drop=True)
 )
 # Build a tree using latitude and longitude in radians
-station_coords = np.radians(
-    stations[["LATITUDE", "LONGITUDE"]].to_numpy()
-)
-
-fire_coords = np.radians(
-    wildfire_bc[["latitude", "longitude"]].to_numpy()
-)
+station_coords = np.radians(stations[["LATITUDE", "LONGITUDE"]].to_numpy())
+fire_coords = np.radians(wildfire_bc[["latitude", "longitude"]].to_numpy())
 
 tree = BallTree(station_coords, metric="haversine")
 
 # Find the nearest station for each fire
 distances, indices = tree.query(fire_coords, k=1)
 
-wildfire_bc["CLIMATE_IDENTIFIER"] = (
-    stations.iloc[indices.ravel()]["CLIMATE_IDENTIFIER"].to_numpy()
-)
+wildfire_bc["CLIMATE_IDENTIFIER"] = stations.iloc[indices.ravel()]["CLIMATE_IDENTIFIER"].to_numpy()
 
 # Convert distance from radians to kilometres
 wildfire_bc["station_distance_km"] = distances.ravel() * 6371
 
-# Keep detections within 50 km of their nearest station
-fires_bc = wildfire_bc[
-    wildfire_bc['station_distance_km'] <= 50
-].copy()
-
+fires_bc = wildfire_bc[wildfire_bc['station_distance_km'] <= 50].copy()
 
 ##################################### PREPARE FRP PREDICTION DATA #####################################
 
@@ -70,7 +59,4 @@ print('FRP dataset:')
 print(frp_df['frp'].describe())
 print(frp_df.shape)
 
-frp_df.to_csv(
-    os.path.join(OUTPUT_PATH, 'wildfire_frp_data.csv'),
-    index=False
-)
+frp_df.to_csv(os.path.join(OUTPUT_PATH, 'wildfire_frp_data.csv'),index=False)

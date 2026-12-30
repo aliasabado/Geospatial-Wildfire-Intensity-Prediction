@@ -83,9 +83,9 @@ def evaluate_model(y_true, y_pred, model_name):
     print(f"RMSE: {rmse:.4f} MW")
     print(f"R^2:   {r2:.4f}")
 
-################################## RANDOM FOREST: RAW FRP ##################################
+################################## RANDOM FOREST MODEL ##################################
 
-print("\nTraining Random Forest on raw FRP...")
+print("\nTraining Random Forest Model...")
 
 rf_model = RandomForestRegressor(
     n_estimators=300,
@@ -100,7 +100,7 @@ rf_model = RandomForestRegressor(
 rf_model.fit(X_train_imputed, y_train)
 
 y_pred = rf_model.predict(X_test_imputed)
-evaluate_model(y_test, y_pred, 'Random Forest (Raw FRP)')
+evaluate_model(y_test, y_pred, 'Random Forest')
 
 predicted_df = pd.DataFrame(X_test_imputed, columns=train_features)
 predicted_df['frp'] = y_test.values
@@ -115,11 +115,11 @@ joblib.dump({
     'features': train_features
 }, 'models/frp_model_raw.pkl')
 
-print("\nRandom Forest model saved.")
+print("\nRandom Forest Model saved.")
 
-################################## LINEAR REGRESSION ##################################
+################################## LINEAR REGRESSION MODEL ##################################
 
-print("\nTraining Linear Regression...")
+print("\nTraining Linear Regression Model...")
 
 scaler = StandardScaler()
 
@@ -132,11 +132,7 @@ lr_model.fit(X_train_scaled, y_train)
 
 y_pred_lr = lr_model.predict(X_test_scaled)
 
-evaluate_model(
-    y_test,
-    y_pred_lr,
-    'Linear Regression (Raw FRP)'
-)
+evaluate_model(y_test, y_pred_lr, 'Linear Regression')
 
 ################################## FEATURE IMPORTANCE ##################################
 
@@ -145,10 +141,7 @@ importance_df = pd.DataFrame({
     'Importance': rf_model.feature_importances_
 })
 
-importance_df = importance_df.sort_values(
-    by='Importance',
-    ascending=False
-)
+importance_df = importance_df.sort_values(by='Importance', ascending=False)
 
 print("\nRandom Forest Feature Importance:")
 print(importance_df)

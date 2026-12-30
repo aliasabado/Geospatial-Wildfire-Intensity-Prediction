@@ -20,14 +20,9 @@ bc_boundary = bc_boundary.to_crs("EPSG:4326")
 bc_shape = bc_boundary.geometry.union_all()
 
 # Keep points inside or on BC's boundary
-fires_bc = fire_points[
-    fire_points.geometry.intersects(bc_shape)
-].copy()
+fires_bc = fire_points[fire_points.geometry.intersects(bc_shape)].copy()
 
 print("Wildfires in Canada:", len(wildfire_df))
 print("Wildfires in BC:", len(fires_bc))
 
-fires_bc.drop(columns="geometry").to_csv(
-    "datasets/output/wildfires_bc.csv",
-    index=False
-)
+fires_bc.drop(columns="geometry").to_csv("datasets/output/wildfires_bc.csv", index=False)

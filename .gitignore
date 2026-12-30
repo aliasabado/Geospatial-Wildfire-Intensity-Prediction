@@ -4,12 +4,12 @@ datasets/weather/climate-daily-previous.csv
 datasets/weather/climate-hourly.csv
 datasets/zip files
 datasets/loader
-models/
 
-# file is too big to push
+# files too big to push
 datasets/BC_Boundary_Terrestrial.gpkg
 datasets/output
+models/
 
-# data related to binary model
+# files related to binary model
 splits/
 binary_model/

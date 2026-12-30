@@ -10,11 +10,7 @@ predicted_fires['LOCAL_DATE'] = pd.to_datetime(
 plot_df = predicted_fires[['LOCAL_DATE', 'frp', 'predicted_frp']]
 
 # Calculate daily average FRP
-daily_frp = (
-    plot_df.groupby('LOCAL_DATE')[['frp', 'predicted_frp']]
-    .mean()
-    .reset_index()
-)
+daily_frp = plot_df.groupby('LOCAL_DATE')[['frp', 'predicted_frp']].mean().reset_index()
 
 ################################## GRAPH 1: INDIVIDUAL ACTUAL VS DAILY PREDICTED ##################################
 
