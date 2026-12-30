@@ -9,3 +9,7 @@ models/
 # file is too big to push
 datasets/BC_Boundary_Terrestrial.gpkg
 datasets/output
+
+# data related to binary model
+splits/
+binary_model/
