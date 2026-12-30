@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import joblib
+import matplotlib.pyplot as plt
 
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -176,3 +177,50 @@ importance_df = importance_df.sort_values(
 
 print("\nRandom Forest Feature Importance:")
 print(importance_df)
+
+################################## PLOT ACTUAL VS PREDICTED FRP ##################################
+
+test_df['LOCAL_DATE'] = pd.to_datetime(
+    data[['year', 'month', 'day']]
+)
+# Combine actual and predicted values
+plot_df = pd.DataFrame({
+    'LOCAL_DATE': test_df['LOCAL_DATE'].values,
+    'Actual FRP': y_test.values,
+    'Predicted FRP': y_pred
+})
+
+# Calculate daily average FRP
+daily_frp = (
+    plot_df.groupby('LOCAL_DATE')[['Actual FRP', 'Predicted FRP']]
+    .mean()
+    .reset_index()
+)
+
+# Plot
+plt.figure(figsize=(15, 6))
+
+plt.plot(
+    daily_frp['LOCAL_DATE'],
+    daily_frp['Actual FRP'],
+    label='Actual FRP',
+    alpha=0.8
+)
+
+plt.plot(
+    daily_frp['LOCAL_DATE'],
+    daily_frp['Predicted FRP'],
+    label='Predicted FRP',
+    alpha=0.8
+)
+
+plt.title('Actual vs Predicted Daily Average FRP (2025)')
+plt.xlabel('Date')
+plt.ylabel('Average FRP (MW)')
+plt.legend()
+plt.xticks(rotation=45)
+plt.grid(alpha=0.3)
+
+plt.tight_layout()
+plt.savefig('graphs/actual_vs_predicted_daily_frp_2025.png', dpi=300, bbox_inches='tight')
+plt.show()
