@@ -31,19 +31,14 @@ def label_season(month):
     
 data['season'] = data['LOCAL_DATE'].dt.month.apply(label_season)
 
-# Train on data up to 2024
 train_df = data[data['LOCAL_DATE'].dt.year <= 2024].copy()
-
-# Test on 2025
 test_df = data[data['LOCAL_DATE'].dt.year == 2025].copy()
 
-# Keep only weather, location, and FRP columns
 weather_cols = [
     'MEAN_TEMPERATURE', 'MIN_TEMPERATURE', 'MAX_TEMPERATURE',
     'TOTAL_PRECIPITATION', 'COOLING_DEGREE_DAYS',
     'HEATING_DEGREE_DAYS', 'MIN_REL_HUMIDITY',
 ]
-
 fire_cols = ['latitude', 'longitude', 'brightness', 'scan', 'track',
             'acq_time', 'confidence',
             'bright_t31', 'type', 'year', 'month', 'day']
@@ -114,10 +109,7 @@ rf_model = RandomForestRegressor(
 
 rf_model.fit(X_train_imputed, y_train)
 
-# Predict
 y_pred = rf_model.predict(X_test_imputed)
-
-# Evaluate
 evaluate_model(y_test, y_pred, 'Random Forest (Raw FRP)')
 
 ###################################### SAVE MODELS ##########################################
@@ -134,24 +126,12 @@ print("\nRandom Forest model saved.")
 
 print("\nTraining Linear Regression...")
 
-# Scale features
 scaler = StandardScaler()
 
 X_train_scaled = scaler.fit_transform(X_train_imputed)
 X_test_scaled = scaler.transform(X_test_imputed)
 
-# Evaluation function
-def evaluate_model(y_true, y_pred, model_name):
-    mae = mean_absolute_error(y_true, y_pred)
-    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
-    r2 = r2_score(y_true, y_pred)
-
-    print(f"\n{model_name} Results:")
-    print(f"MAE:  {mae:.4f} MW")
-    print(f"RMSE: {rmse:.4f} MW")
-    print(f"R^2:   {r2:.4f}")
-
-# Linear Regression: Raw FRP
+# Linear Regression
 lr_model = LinearRegression()
 lr_model.fit(X_train_scaled, y_train)
 
