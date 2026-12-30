@@ -2,8 +2,12 @@ import numpy as np
 import pandas as pd
 import os
 from sklearn.neighbors import BallTree
+from pathlib import Path
 
-OUTPUT_PATH = r'C:\Users\alias\Documents\GitHub Repos\Wildfire Risk\Wildfire-Risk-Prediction\datasets\output'
+BASE_DIR = Path(__file__).resolve().parent
+
+OUTPUT_PATH = BASE_DIR / 'datasets' / 'output'
+
 wildfire_bc = pd.read_csv('datasets/output/wildfires_bc.csv')
 weather_bc = pd.read_csv('datasets/output/weather_data.csv', dtype={'CLIMATE_IDENTIFIER': 'string'})
 weather_bc = weather_bc.rename(columns={'x': 'LONGITUDE', 'y': 'LATITUDE'})

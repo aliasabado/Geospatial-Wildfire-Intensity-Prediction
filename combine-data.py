@@ -1,11 +1,13 @@
 import pandas as pd
 import glob
 import os
+from pathlib import Path
 
-# HARDCODED FOLDER PATH
-WILDFIRE_PATH = r'C:\Users\alias\Documents\Code\Projects\Wildfire Risk\Wildfire-Risk-Prediction\datasets\NASA'
-WEATHER_PATH = r'C:\Users\alias\Documents\Code\Projects\Wildfire Risk\Wildfire-Risk-Prediction\datasets\weather\daily'
-OUTPUT_PATH = r'C:\Users\alias\Documents\Code\Projects\Wildfire Risk\Wildfire-Risk-Prediction\datasets\output'
+BASE_DIR = Path(__file__).resolve().parent
+
+WILDFIRE_PATH = BASE_DIR / 'datasets' / 'NASA'
+WEATHER_PATH = BASE_DIR / 'datasets' / 'weather' / 'daily'
+OUTPUT_PATH = BASE_DIR / 'datasets' / 'output'
 
 # combine all NASA wildfire files
 file_pattern = os.path.join(WILDFIRE_PATH, "*.csv")
