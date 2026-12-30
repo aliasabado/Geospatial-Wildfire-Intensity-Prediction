@@ -1,10 +1,9 @@
 import pandas as pd
-import numpy as np
 import joblib
 import matplotlib.pyplot as plt
 
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
 from sklearn.impute import KNNImputer
 
 from sklearn.linear_model import LinearRegression
@@ -13,8 +12,6 @@ from sklearn.preprocessing import StandardScaler
 data = pd.read_csv('datasets/output/wildfire_frp_prediction.csv')
 
 data['LOCAL_DATE'] = pd.to_datetime(data['LOCAL_DATE'])
-data = data.sort_values(by='LOCAL_DATE').reset_index(drop=True)
-
 data['year'] = data['LOCAL_DATE'].dt.year
 data['month'] = data['LOCAL_DATE'].dt.month
 data['day'] = data['LOCAL_DATE'].dt.day
@@ -48,13 +45,6 @@ columns = weather_cols + fire_cols + ['frp']
 train_df = train_df[columns].copy()
 test_df = test_df[columns].copy()
 
-# Remove rows with missing or invalid FRP
-train_df = train_df.dropna(subset=['frp'])
-test_df = test_df.dropna(subset=['frp'])
-
-train_df = train_df[train_df['frp'] >= 0]
-test_df = test_df[test_df['frp'] >= 0]
-
 ################################## TRAIN / TEST SPLIT ##################################
 
 X_train = train_df.drop(columns=['frp'])
@@ -85,7 +75,7 @@ X_test_imputed = imputer.transform(X_test[train_features])
 
 def evaluate_model(y_true, y_pred, model_name):
     mae = mean_absolute_error(y_true, y_pred)
-    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+    rmse = root_mean_squared_error(y_true, y_pred)
     r2 = r2_score(y_true, y_pred)
 
     print(f"\n{model_name} Results:")
