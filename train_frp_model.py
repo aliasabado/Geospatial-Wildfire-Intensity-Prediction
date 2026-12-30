@@ -31,16 +31,14 @@ data['season'] = data['LOCAL_DATE'].dt.month.apply(label_season)
 train_df = data[data['LOCAL_DATE'].dt.year <= 2024].copy()
 test_df = data[data['LOCAL_DATE'].dt.year == 2025].copy()
 
-weather_cols = [
-    'MEAN_TEMPERATURE', 'MIN_TEMPERATURE', 'MAX_TEMPERATURE',
-    'TOTAL_PRECIPITATION', 'COOLING_DEGREE_DAYS',
-    'HEATING_DEGREE_DAYS', 'MIN_REL_HUMIDITY',
-]
-fire_cols = ['latitude', 'longitude', 'brightness', 'scan', 'track',
-            'acq_time', 'confidence',
-            'bright_t31', 'type', 'year', 'month', 'day']
+weather_cols = ['MEAN_TEMPERATURE', 'MIN_TEMPERATURE', 'MAX_TEMPERATURE',
+                'TOTAL_PRECIPITATION', 'COOLING_DEGREE_DAYS',
+                'HEATING_DEGREE_DAYS', 'MIN_REL_HUMIDITY',]
 
-columns = weather_cols + fire_cols + ['frp']
+fire_cols = ['brightness', 'scan', 'track', 'acq_time', 'confidence', 'bright_t31', 'type']
+date_location_col = ['latitude', 'longitude', 'year', 'month', 'day']
+
+columns = weather_cols + fire_cols + date_location_col + ['frp']
 
 train_df = train_df[columns].copy()
 test_df = test_df[columns].copy()

@@ -4,6 +4,7 @@ datasets/weather/climate-daily-previous.csv
 datasets/weather/climate-hourly.csv
 datasets/zip files
 datasets/loader
+preprocess_lagged.py
 
 # files too big to push
 datasets/BC_Boundary_Terrestrial.gpkg

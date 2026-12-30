@@ -190,3 +190,16 @@ python plot_predictions.py
 ```
 
 The exploratory data analysis notebooks can be run separately after the relevant datasets have been generated.
+
+## Analysis
+
+The feature importance results and `weather_eda.ipynb` show that FRP has relatively low correlation with the selected weather features. To further investigate this, I trained two separate models to predict FRP: one using only weather features and another using only fire-related features.
+
+The comparison produced the following results on the 2025 test data:
+
+- **Fire features:** R² = 0.92
+- **Weather features:** R² = 0.007
+
+The results show that fire-related features provide substantially more predictive information for estimating FRP than weather features alone. The weather-only model achieved an R² of just 0.007, indicating that it explained very little of the variation in FRP. This result remained consistent even when the maximum distance between fire detections and their nearest weather stations was reduced, suggesting that station proximity was not the main limitation of the weather-only model.
+
+Overall, satellite-observed fire characteristics, such as brightness and temperature, are the primary predictors of FRP in this dataset. Since these features are closely related to the FRP measurement itself, the model is better suited to estimating fire intensity from satellite observations than forecasting intensity using weather conditions alone.
