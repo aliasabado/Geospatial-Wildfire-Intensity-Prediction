@@ -9,7 +9,7 @@ from sklearn.impute import KNNImputer
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 
-data = pd.read_csv('datasets/output/wildfire_frp_prediction.csv')
+data = pd.read_csv('datasets/output/wildfire_frp_data.csv')
 
 data['LOCAL_DATE'] = pd.to_datetime(data['LOCAL_DATE'])
 data['year'] = data['LOCAL_DATE'].dt.year
@@ -102,6 +102,11 @@ rf_model.fit(X_train_imputed, y_train)
 y_pred = rf_model.predict(X_test_imputed)
 evaluate_model(y_test, y_pred, 'Random Forest (Raw FRP)')
 
+predicted_df = pd.DataFrame(X_test_imputed, columns=train_features)
+predicted_df['frp'] = y_test.values
+predicted_df['predicted_frp'] = y_pred
+predicted_df.to_csv('predictions/frp_predictions.csv', index=False)
+
 ###################################### SAVE MODELS ##########################################
 
 joblib.dump({
@@ -147,50 +152,3 @@ importance_df = importance_df.sort_values(
 
 print("\nRandom Forest Feature Importance:")
 print(importance_df)
-
-################################## PLOT ACTUAL VS PREDICTED FRP ##################################
-
-test_df['LOCAL_DATE'] = pd.to_datetime(
-    data[['year', 'month', 'day']]
-)
-# Combine actual and predicted values
-plot_df = pd.DataFrame({
-    'LOCAL_DATE': test_df['LOCAL_DATE'].values,
-    'Actual FRP': y_test.values,
-    'Predicted FRP': y_pred
-})
-
-# Calculate daily average FRP
-daily_frp = (
-    plot_df.groupby('LOCAL_DATE')[['Actual FRP', 'Predicted FRP']]
-    .mean()
-    .reset_index()
-)
-
-# Plot
-plt.figure(figsize=(15, 6))
-
-plt.plot(
-    daily_frp['LOCAL_DATE'],
-    daily_frp['Actual FRP'],
-    label='Actual FRP',
-    alpha=0.8
-)
-
-plt.plot(
-    daily_frp['LOCAL_DATE'],
-    daily_frp['Predicted FRP'],
-    label='Predicted FRP',
-    alpha=0.8
-)
-
-plt.title('Actual vs Predicted Daily Average FRP (2025)')
-plt.xlabel('Date')
-plt.ylabel('Average FRP (MW)')
-plt.legend()
-plt.xticks(rotation=45)
-plt.grid(alpha=0.3)
-
-plt.tight_layout()
-plt.savefig('graphs/actual_vs_predicted_daily_frp_2025.png', dpi=300, bbox_inches='tight')
-plt.show()

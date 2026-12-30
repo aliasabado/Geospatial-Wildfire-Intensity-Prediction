@@ -71,6 +71,6 @@ print(frp_df['frp'].describe())
 print(frp_df.shape)
 
 frp_df.to_csv(
-    os.path.join(OUTPUT_PATH, 'wildfire_frp_prediction.csv'),
+    os.path.join(OUTPUT_PATH, 'wildfire_frp_data.csv'),
     index=False
 )
